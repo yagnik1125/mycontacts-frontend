@@ -196,22 +196,6 @@ export default function Dashboard() {
             <p className="text-slate-500 mt-3 max-w-md">
               Start building your contact list by creating your first contact.
             </p>
-
-            <button
-              onClick={() => setOpenModal(true)}
-              className="
-                mt-8
-                bg-blue-600
-                hover:bg-blue-500
-                px-6
-                py-3.5
-                rounded-2xl
-                font-semibold
-                transition-all
-              "
-            >
-              Create Contact
-            </button>
           </div>
         ) : (
           
