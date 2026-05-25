@@ -40,12 +40,12 @@ export default function Loader() {
   const orbitRadius = 170;
 
   return (
-    <div className="fixed inset-0 z-[9999] bg-[#020617] overflow-hidden flex items-center justify-center">
+    <div className="fixed inset-0 z-9999 bg-[#020617] overflow-hidden flex items-center justify-center">
       
       {/* BACKGROUND GLOW */}
-      <div className="absolute w-[700px] h-[700px] bg-blue-600/10 blur-3xl rounded-full" />
+      <div className="absolute w-175 h-175 bg-blue-600/10 blur-3xl rounded-full" />
 
-      <div className="relative w-[500px] h-[500px] flex items-center justify-center">
+      <div className="relative w-125 h-125 flex items-center justify-center">
         
         {/* CENTER ICON */}
         <motion.div
