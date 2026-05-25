@@ -4,6 +4,7 @@ import API from "../api/axios";
 import toast from "react-hot-toast";
 import { motion } from "framer-motion";
 import { Mail, Lock, ArrowRight } from "lucide-react";
+import Loader from "../components/Loader";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -12,11 +13,13 @@ export default function Login() {
     email: "",
     password: "",
   });
+  const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     try {
+      setLoading(true);
       const res = await API.post("/users/login", form);
 
       localStorage.setItem("token", res.data.accessToken);
@@ -26,12 +29,18 @@ export default function Login() {
       navigate("/dashboard");
     } catch (err) {
       toast.error(err.response?.data?.message || "Login failed");
+    } finally {
+      setLoading(false);
     }
   };
 
+  if (loading) {
+    return <Loader/>;
+  }
+
   return (
     <div className="min-h-screen relative flex items-center justify-center overflow-hidden bg-[#020617] px-4">
-      
+
       <div className="absolute w-125 h-125 bg-blue-600/20 blur-3xl rounded-full -top-50 -left-25" />
 
       <div className="absolute w-100 h-100 bg-cyan-500/20 blur-3xl rounded-full -bottom-37.5 -right-25" />
@@ -43,7 +52,7 @@ export default function Login() {
         className="relative w-full max-w-md"
       >
         <div className="backdrop-blur-2xl bg-white/5 border border-white/10 shadow-2xl rounded-4xl p-8">
-          
+
           <div className="mb-10">
             <h1 className="text-5xl font-black tracking-tight">
               Welcome Back
@@ -55,7 +64,7 @@ export default function Login() {
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-5">
-            
+
             <div className="relative">
               <Mail
                 size={18}
@@ -98,7 +107,7 @@ export default function Login() {
           </form>
 
           <p className="text-center text-slate-400 mt-8">
-            Don’t have an account?{" "}
+            Don't have an account?{" "}
             <Link
               to="/register"
               className="text-blue-400 hover:text-blue-300 font-medium"

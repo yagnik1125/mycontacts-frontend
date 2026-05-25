@@ -32,20 +32,20 @@ export default function ContactCard({
                                 {contact.name}
                             </h2>
 
-                            <p className="text-slate-400 text-sm">
-                                Personal Contact
+                            <p className="text-slate-400 text-md">
+                                {contact.phone}
                             </p>
                         </div>
                     </div>
                 </div>
 
-                <div className="space-y-4 mt-8">
+                {/* <div className="space-y-4 mt-8">
 
                     <div className="flex items-center gap-3 text-slate-300">
                         <Phone size={18} className="text-cyan-400" />
                         <span>{contact.phone}</span>
                     </div>
-                </div>
+                </div> */}
 
                 <div className="grid grid-cols-3 gap-4 mt-8">
 

@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import API from "../api/axios";
 import toast from "react-hot-toast";
 import { motion } from "framer-motion";
+import Loader from "../components/Loader";
 
 export default function Register() {
   const navigate = useNavigate();
@@ -12,11 +13,13 @@ export default function Register() {
     email: "",
     password: "",
   });
+  const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     try {
+      setLoading(true);
       await API.post("/users/register", form);
 
       toast.success("Registration successful");
@@ -26,8 +29,14 @@ export default function Register() {
       toast.error(
         err.response?.data?.message || "Registration failed"
       );
+    } finally {
+      setLoading(false);
     }
   };
+
+  if (loading) {
+    return <Loader/>;
+  }
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-linear-to-br from-slate-950 via-purple-950 to-slate-900 p-4">
