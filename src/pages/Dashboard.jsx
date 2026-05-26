@@ -17,6 +17,14 @@ export default function Dashboard() {
   const [deleteModal, setDeleteModal] = useState(false);
   const [deleteId, setDeleteId] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [selectedArea, setSelectedArea] = useState("All");
+  const areas = [
+    "All",
+    "લાભદીપ",
+    "શ્રીનાથજી",
+    "ધરમનગર",
+    "પ્રિયદર્શન",
+  ];
 
   const getContacts = async () => {
     try {
@@ -59,9 +67,18 @@ export default function Dashboard() {
     }
   };
 
-  const filteredContacts = contacts.filter((contact) =>
-    contact.name.toLowerCase().includes(search.toLowerCase())
-  );
+  const filteredContacts = contacts.filter((contact) => {
+    const matchesSearch = contact.name
+      .toLowerCase()
+      .includes(search.toLowerCase());
+
+    const matchesArea =
+      selectedArea === "All"
+        ? true
+        : contact.name.includes(selectedArea);
+
+    return matchesSearch && matchesArea;
+  });
 
   if (loading) {
     return <Loader />;
@@ -190,6 +207,30 @@ export default function Dashboard() {
               <Plus size={20} />
               Add Contact
             </button>
+            {/* AREA FILTERS */}
+            <div className="flex flex-wrap gap-1 mt-1">
+              {areas.map((area) => (
+                <button
+                  key={area}
+                  onClick={() => setSelectedArea(area)}
+                  className={`
+                    px-2.5
+                    py-2.5
+                    rounded-2xl
+                    text-sm
+                    font-medium
+                    transition-all
+                    border
+                    ${selectedArea === area
+                      ? "bg-blue-600 border-blue-500 text-white shadow-lg shadow-blue-600/20"
+                      : "bg-white/5 border-white/10 text-slate-300 hover:bg-white/10"
+                    }
+                  `}
+                >
+                  {area}
+                </button>
+              ))}
+            </div>
           </div>
 
           {/* EMPTY STATE */}
